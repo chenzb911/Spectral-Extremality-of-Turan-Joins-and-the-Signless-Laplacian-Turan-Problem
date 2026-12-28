@@ -1,0 +1,892 @@
+% !TeX program = pdflatex
+% Self-contained source. Run latexmk -pdf, or run pdflatex until references settle.
+% All references are included. This file needs no supporting data or figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[inner=31mm,outer=31mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{fancyhdr,xcolor,needspace}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{link}{HTML}{005B64}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Spectral Extremality of Turán Joins and the Signless Laplacian Turán Problem},
+  pdfauthor={Zhengbo Chen, Jia Yang and Xiao-Dong Zhang},
+  pdfsubject={Extremal graph theory and spectral graph theory}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Spectral extremality of Tur\'an joins}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathcal F}
+\newcommand{\EX}{\operatorname{EX}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\SP}{\operatorname{SPEX}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textit{#1}\enspace}
+\newcommand{\sjtuemail}[1]{\href{mailto:#1@sjtu.edu.cn}{\texttt{#1@sjtu.edu.cn}}}
+\title{\bfseries\color{ink}Spectral Extremality of Tur\'an Joins and\\[2pt]
+  the Signless Laplacian Tur\'an Problem}
+\author{Zhengbo Chen, Jia Yang and Xiao-Dong Zhang\thanks{Corresponding author.}\\[6pt]
+  \small School of Mathematical Sciences, MOE-LSC, SHL-MAC, Shanghai Jiao Tong University,\\[-1pt]
+  \small 800 Dongchuan Road, Shanghai 200240, P.R. China\\[3pt]
+  \footnotesize \sjtuemail{czb911}\quad \sjtuemail{yangjia2020}\quad \sjtuemail{xiaodong}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\vspace{-1.5em}
+\begin{abstract}
+We prove Conjecture~4.3 of Chen, Jin and Zhang. For every three-chromatic
+color-$j$-critical graph $F$ with $j\ge2$ and all sufficiently large $n$,
+$K_{j-1}\vee T_2(n-j+1)$ uniquely maximizes the signless Laplacian
+spectral radius among $n$-vertex $F$-free graphs.
+
+More generally, let $\F$ be a finite family of graphs of minimum chromatic
+number $p+1\ge3$. Suppose that $H\vee T_p(n-k)$ is edge extremal for
+$\F$ for all sufficiently large $n$, where $H$ is a fixed graph of order
+$k\ge1$. We prove that, for some $\varepsilon>0$, every maximizer of the
+largest eigenvalue of $\beta D+(1-\beta)A$ is edge extremal throughout
+$0\le\beta\le1-1/p+\varepsilon$. Each maximizer is a join of $T_p(n-k)$
+with a graph having the same order and size as $H$. In particular, the
+maximizer is unique when $H$ is complete. For the icosahedron this gives
+the unique extremal graph $K_2\vee T_3(n-2)$ throughout an interval
+extending beyond $2/3$.
+\end{abstract}
+
+\noindent\textit{Keywords.} Spectral Tur\'an problem, signless Laplacian,
+graph join, spectral consistency.\\
+\textit{2020 Mathematics Subject Classification.} 05C35, 05C50.
+
+% ------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+Let $A(G)$ be the adjacency matrix of a graph $G$ and let $D(G)$ be
+its diagonal matrix of degrees. For $0\le\beta<1$ write
+\[
+ A_\beta(G)=\beta D(G)+(1-\beta)A(G),\qquad
+ \rho_\beta(G)=\lambda_{\max}(A_\beta(G)).
+\]
+This family, introduced by Nikiforov~\cite{Nik}, includes the adjacency
+matrix at $\beta=0$ and half the signless Laplacian $Q(G)=D(G)+A(G)$
+at $\beta=1/2$. We write $q(G)=2\rho_{1/2}(G)$.
+
+All graphs are finite and simple. We forbid ordinary subgraphs, and
+uniqueness is understood up to isomorphism. For a nonempty finite
+family $\F$ let $\ex(n,\F)$ be the maximum number of edges in an
+$n$-vertex $\F$-free graph. Denote by $\EX(n,\F)$ and $\SP_\beta(n,\F)$
+the sets of such graphs maximizing $e(G)$ and $\rho_\beta(G)$,
+respectively. We ask when every spectral maximizer is edge extremal.
+Throughout, put
+\[
+ p=\min_{F\in\F}\chi(F)-1\ge2,\qquad
+ \alpha=1-\frac1p,\qquad f=\max_{F\in\F}|V(F)|.
+\]
+Write $T_p(m)$ for the balanced complete $p$-partite graph of order $m$.
+The join $B\vee J$ adds all edges between disjoint graphs $B$ and $J$.
+
+The value $\alpha$ marks a change in the clique-free problem.
+For $\F=\{K_{p+1}\}$, Nikiforov~\cite[Theorem~27]{Nik} proved that
+$T_p(n)$ is the unique maximizer below $\alpha$, every complete
+$p$-partite graph with nonempty parts is extremal at $\alpha$, and
+$K_{p-1}\vee E_{n-p+1}$ is the unique maximizer above $\alpha$.
+Here $E_m$ is the edgeless graph of order $m$. The degeneracy at
+$\alpha$ is easy to see. Giving each vertex in a part of size $m_i$
+the weight $1/m_i$ yields a positive eigenvector with eigenvalue
+$\alpha n$, independent of the part sizes.
+
+We show that the balanced structure persists across this boundary
+when the edge extremizer is the join of a fixed graph of positive
+order and a Tur\'an graph. We call the fixed graph the \emph{core}.
+
+\begin{theorem}\label{thm:pure}
+Let $H$ be a fixed graph of order $k\ge1$. Suppose that
+\begin{equation}\label{eq:hyp}
+            H\vee T_p(n-k)\in\EX(n,\F)
+            \quad\text{for all sufficiently large }n.
+\end{equation}
+There are $\varepsilon\in(0,1/p)$ and $n_0$ such that for all $n\ge n_0$
+and $0\le\beta\le\alpha+\varepsilon$, every member of $\SP_\beta(n,\F)$
+has the form
+\[
+ B\vee T_p(n-k),\qquad |V(B)|=k,\qquad e(B)=e(H).
+\]
+Consequently $\SP_\beta(n,\F)\subseteq\EX(n,\F)$ throughout this interval.
+If $H=K_k$, then $\SP_\beta(n,\F)=\{K_k\vee T_p(n-k)\}$.
+\end{theorem}
+
+Only one edge extremizer of the prescribed form is needed. For
+$\beta=0$ and a complete core, the conclusion is the positive-order
+core case of Nokhodkar's theorem~\cite[Theorem~1]{Nok}. For arbitrary
+$H$, distinct cores may have the same order and size. The theorem
+does not require a choice among them in advance. The example of
+$K_{p+1}$ above explains the restriction $k\ge1$.
+
+\subsection*{The three-chromatic case}
+
+When $p=2$, the signless Laplacian corresponds exactly to the boundary
+$\alpha=1/2$. Chen, Jin and Zhang~\cite[Theorem~1.5]{CJZ} showed that
+for fixed $j\ge2$ and large $n$, the unique graph maximizing $q(G)$
+subject to excluding $j$ vertex-disjoint triangles is
+$K_{j-1}\vee T_2(n-j+1)$. Zeng~\cite{Zeng} independently proved the
+same characterization for $n\ge28j-17$. Chen, Jin and Zhang asked
+whether the conclusion holds for a larger class of forbidden graphs.
+
+Following~\cite[Definition~4.1]{CJZ}, a graph $F$ with $\chi(F)=3$ is
+\emph{color-$j$-critical} if deleting any $j-1$ vertices preserves its
+chromatic number and $V(F)$ admits a partition into an independent set
+and a set inducing $j$ disjoint edges and possibly isolated vertices.
+For example, $j$ disjoint odd cycles satisfy these two conditions.
+
+\begin{corollary}[Chen--Jin--Zhang {\cite[Conjecture~4.3]{CJZ}}]\label{cor:cjz}
+Let $j\ge2$ and let $F$ be a three-chromatic color-$j$-critical graph.
+For all sufficiently large $n$, every $n$-vertex $F$-free graph $G$ satisfies
+\[
+ q(G)\le q\bigl(K_{j-1}\vee T_2(n-j+1)\bigr),
+\]
+with equality if and only if $G\cong K_{j-1}\vee T_2(n-j+1)$.
+\end{corollary}
+
+We prove the corollary in Section~\ref{sec:apps}, together with its
+extension to an interval of parameters and an application to the
+icosahedron.
+
+\subsection*{Related work and outline}
+
+Wang, Kang and Xue~\cite{WKX} proved adjacency spectral consistency for
+a forbidden graph whose extremal number exceeds $e(T_p(n))$ by $O(1)$.
+Fang, Goryainov, Krotov, Lin and Zhai~\cite{Fang} obtained a transfer
+theorem under a matching condition on the decomposition family.
+Nokhodkar~\cite{Nok} dispensed with this condition for clique--Tur\'an
+joins. Our common-neighborhood and completion arguments build on
+his Lemmas~2.2 and~3.5.
+
+For fixed $\beta<\alpha$, Wu, Lu and Kang~\cite{Wu} treated forbidden
+graphs with a color-critical edge. For $Q$ and chromatic number at least
+four, Chen, Jin, Zhang and Zhang~\cite{CJZZ} proved a bounded-excess
+result, and Chen, Jin, Zhang and Zheng~\cite{CJJ} treated higher-order
+color-criticality. In this range $1/2<\alpha$. At equality the spectral
+weight of a fixed number of vertices can affect the leading correction
+to the extremal value.
+
+Our proof uses the linear term of the extremal number twice. First it
+bounds a weighted adjacency form with a quadratic error in the largest
+weight. Below $\alpha$ we truncate the largest eigenvector entries to
+locate the core. Near $\alpha$ we replace the core weights by the
+largest remaining weight. The linear term then cancels the contribution
+of the edges joining the two sets. This gives enough precision to
+exclude even a single missing edge at the core.
+
+% ------------------------------------------------------------------------
+\section{Preliminaries}\label{sec:tools}
+
+Assume \eqref{eq:hyp} for the rest of the proof. Put $h=e(H)$ and
+$N=n-k$. A graph $B$ on $k$ vertices is \emph{admissible} if
+$B\vee T_p(pf)$ is $\F$-free. Equivalently, $B\vee K_{m_1,\ldots,m_p}$
+is $\F$-free for all part sizes, since a forbidden copy uses at most
+$f$ vertices per part. The graph $H$ is admissible, and every
+admissible $B$ satisfies $e(B)\le h$. Indeed, for all large $n$,
+\begin{equation}\label{eq:ex}
+ \ex(n,\F)=e(T_p(N))+kN+h
+          =\frac{\alpha n^2}{2}+\frac{k}{p}n+O(1).
+\end{equation}
+There exists an integer $\ell$ such that $E_{k+1}\vee T_p(p\ell)$
+contains a member of $\F$, since increasing $k$ by one increases
+the linear coefficient in \eqref{eq:ex} by $1/p$.
+
+\subsection{A weighted edge bound}
+
+We need to preserve the coefficient of the linear term in
+\eqref{eq:ex} when passing to weighted graphs. Write $\one$ for the
+all-ones vector and $x\tr$ for the transpose of a column $x$.
+
+\begin{lemma}\label{lem:weight}
+Suppose that $G$ has clique number at most $q$ and every induced
+subgraph $J$ of order $t$ satisfies
+$2e(J)\le a t^2+b t+c$, where $a,c\ge0$. For every nonnegative
+vector $x$ on $V(G)$, with $s=\sum_v x_v$ and $m=\max_v x_v$, we have
+\[
+       x\tr A(G)x\le a s^2+bms+(c+aq/4)m^2.
+\]
+\end{lemma}
+\begin{proof}
+We can assume $m=1$ by homogeneity. If two nonadjacent vertices have
+weights strictly between zero and one, vary those two weights in
+$[0,1]$ keeping their sum fixed. The adjacency form is affine along
+this segment. Moving to a suitable endpoint does not decrease its
+value and reduces the number of fractional weights. Iteration gives
+a vector $y$ of the same sum with $y\tr A(G)y\ge x\tr A(G)x$ whose
+fractional entries lie on a clique.
+
+Include each vertex $v$ in $S$ independently with probability $y_v$.
+Then $\E|S|=s$ and $\operatorname{Var}(|S|)\le q/4$. Hence
+\[
+ y\tr A(G)y=2\E e(G[S])
+       \le a(s^2+q/4)+bs+c. \qedhere
+\]
+\end{proof}
+
+In particular, every $\F$-free graph satisfies
+\begin{equation}\label{eq:weighted}
+ x\tr A(G)x\le\alpha s^2+\frac{2k}{p}ms+C_0m^2 .
+\end{equation}
+Indeed, its clique number is less than $f$, and the bounded term in
+\eqref{eq:ex} can be enlarged to include the finitely many small orders.
+We also use a consequence of the Erd\H{o}s--Stone theorem~\cite{ES}.
+Fix $1-1/(p-1)<\theta<\alpha$. For any fixed $r$, a $T_p(pr)$-free
+graph satisfies
+\begin{equation}\label{eq:stone}
+                 x\tr A(G)x\le\theta s^2+O_r(m^2).
+\end{equation}
+Indeed, the graph has bounded clique number and twice the number of
+edges in each induced subgraph of order $t$ is at most
+$\theta t^2+O_r(1)$. Apply Lemma~\ref{lem:weight} with $b=0$.
+
+\subsection{Partitions and common neighborhoods}
+
+A maximum $p$-cut is a partition maximizing the number of edges between
+different parts. We record a short stability argument for the degree
+hypothesis that will arise below.
+
+\begin{lemma}\label{lem:stability}
+Every $n$-vertex $\F$-free graph has $o(n^{p+1})$ copies of $K_{p+1}$. If a
+sequence of graphs has this clique bound and all but $o(n)$ vertices have degree
+at least $\alpha n-o(n)$, then any maximum $p$-cut has $n/p+o(n)$ vertices per
+class and $o(n^2)$ internal edges and missing crossing pairs altogether.
+\end{lemma}
+\begin{proof}
+For an integer $d\ge1$ and fixed $\epsilon>0$, a subset of $[n]^d$ of density at
+least $\epsilon$ contains a Cartesian product with $f$ points in each factor for
+large $n$. Induct on $d$. At least $(\epsilon/2)n^{d-1}$ prefixes admit
+$\epsilon n/2$ or more last coordinates. Averaging over $f$-subsets of the last
+coordinate gives a common $f$-set for $\Omega(n^{d-1})$ prefixes. Apply the
+induction hypothesis, starting with the immediate case $d=1$. If a positive fraction of all ordered $(p+1)$-tuples were cliques,
+the resulting factors would be disjoint and span a complete multipartite
+subgraph containing a member of $\F$ of chromatic number $p+1$.
+
+For the second assertion delete the exceptional vertices to obtain $G_0$. It has $\Omega(n^p)$ copies of
+$K_p$, since at each step $j<p$ already chosen vertices have at least
+$(1-j/p)n-o(n)$ common neighbors. Write $N_0(Q)$ for their common neighborhood
+in $G_0$. Summing over the $p$-cliques $Q$ gives
+\[
+ \sum_Q |N_0(Q)|=o(n^{p+1}),\qquad
+ \sum_Q\sum_{v\in Q}e(G_0[N_0(Q\setminus\{v\})])=o(n^{p+2}).
+\]
+For the second estimate each counted edge together with $Q\setminus\{v\}$ forms
+a $(p+1)$-clique, with at most $n$ choices left for $v$. Averaging the two
+quantities after dividing by $n$ and $n^2$, respectively, gives a clique $Q$
+with $o(n)$ common neighbors and $o(n^2)$ edges in each of the indicated
+neighborhoods. Counting a vertex as its own nonneighbor, the total number of
+nonadjacencies to $Q$ is at most $n+o(n)$. All but $o(n)$ vertices therefore
+miss exactly one vertex of $Q$. Group by this vertex and assign the exceptions
+arbitrarily. This gives $o(n^2)$ internal edges, hence so does a maximum $p$-cut.
+The lower bound $e(G)\ge\alpha n^2/2-o(n^2)$ and the identity
+\[
+ e(K_{n_1,\ldots,n_p})=\alpha n^2/2-\tfrac12\sum_i(n_i-n/p)^2
+\]
+give the rest.
+\end{proof}
+
+Given such a partition $V_1,\ldots,V_p$, write $n_i=|V_i|$,
+$d_i(v)=|N_G(v)\cap V_i|$ and $d(v)=d_G(v)$. For $v\in V_i$ we
+have $d_i(v)\le d_j(v)$ for every $j$, by moving $v$ to part $j$.
+The following two lemmas adapt arguments from~\cite{Nok}.
+
+\begin{lemma}\label{lem:common}
+Suppose an $\F$-free graph has a partition with $n_i=n/p+o(n)$
+and $o(n^2)$ missing crossing pairs. Uniformly over all $(k+1)$-sets
+$Q$ and all sets $S$ of bounded size,
+\begin{align}
+ \min_i\left|V_i\cap\bigcap_{v\in Q}N_G(v)\right|&=o(n),
+       \label{eq:common}\\
+ \sum_{v\in S}\left(\frac{d(v)}n-\alpha\right)_+
+         &\le \frac{k}{p}+o(1),\label{eq:mass}
+\end{align}
+where $t_+=\max(t,0)$.
+\end{lemma}
+\begin{proof}
+If each intersection in \eqref{eq:common} had size at least
+$\zeta n$ for fixed $\zeta>0$, choose a uniform $\ell$-subset of
+each, independently. A union bound over the missing crossing pairs
+gives failure probability $o(n^2)\ell^2/(\zeta n)^2=o(1)$. Together
+with $Q$ a successful choice gives the forbidden join fixed after
+\eqref{eq:ex}.
+
+Discard vertices of $S$ with $d(v)\le\alpha n$ and choose one vertex
+uniformly and independently from each part. By \eqref{eq:common}
+the probability that $k+1$ specified vertices are adjacent to every
+choice is $o(1)$. A union bound and the bounded size of $S$ show
+that the expected number of such common neighbors in $S$ is at most
+$k+o(1)$. The contribution of $v$ to the expectation is
+\[
+ \prod_i\frac{d_i(v)}{n_i}
+ \ge 1-\sum_i\left(1-\frac{d_i(v)}{n_i}\right)
+ =p\left(\frac{d(v)}n-\alpha\right)+o(1).
+\]
+Summation proves \eqref{eq:mass}.
+\end{proof}
+
+\subsection{Completing the ordinary parts}
+
+We call the vertices outside a proposed core the \emph{ordinary}
+vertices. For disjoint sets $S,T$ let $e(S,T)$ count the edges
+between them.
+
+\begin{lemma}[Balanced completion]\label{lem:padding}
+Let $R,U_1,\ldots,U_p$ partition an $\F$-free graph $G$, where
+$|R|=k$ and $m_i=|U_i|=n/p+o(n)$. Suppose that for every $i$ each
+vertex outside $U_i$ misses $o(n)$ vertices of $U_i$, uniformly.
+Write $B=G[R]$ and put
+\[
+ I=\sum_i e(G[U_i]),\quad M=\sum_i(km_i-e(R,U_i)),\quad
+ C=\sum_{i<j}(m_im_j-e(U_i,U_j)).
+\]
+Then $B$ is admissible and, with $r=h-e(B)\ge0$,
+\begin{equation}\label{eq:pad}
+                      I\le M+pr,\qquad I-C\le M+r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep $R$ and any subsets $W_i\subseteq U_i$ with their induced edges.
+Enlarge the $W_i$ to a common size $m\ge\max_i|W_i|$ by adding vertices
+adjacent to all vertices outside their own part, including $R$, and
+to none inside it. The resulting graph is $\F$-free. In a forbidden
+copy, keep the images on old vertices and replace each new image of
+part $i$ in turn by a vertex of $U_i$. Its at most $f$ prescribed
+neighbors already placed exclude $o(n)$ choices, and injectivity
+excludes at most $f$ more. This would embed the copy in $G$.
+
+Keeping only $R$ proves admissibility. Keeping $R$ and one entire
+part $U_i$ and taking $m=m_i$, comparison with \eqref{eq:ex} gives
+$e(G[U_i])\le km_i-e(R,U_i)+r$. Sum over $i$ for the first bound.
+Keeping all vertices and taking $m=\max_i m_i$ gives the second.
+\end{proof}
+
+% ------------------------------------------------------------------------
+\section{Proof of Theorem~\ref{thm:pure}}\label{sec:proof}
+
+Suppose the theorem fails. For each sufficiently large integer $i$
+we may then take a counterexample of order $n\ge i$ at a parameter
+$0\le\beta\le\alpha+1/i$. Passing to a subsequence, assume
+$\beta\to\beta_*\in[0,\alpha]$. Let $G$ be a spectral maximizer
+violating the conclusion and set
+\[
+       \lambda=\rho_\beta(G),\qquad \eta=1-\beta,\qquad
+       w=\lambda-\beta n.
+\]
+All estimates below refer to this sequence and are uniform over the
+vertices in question. For any nonnegative top eigenvector $x$ we have
+\begin{align}
+ \lambda\|x\|_2^2
+   &=x\tr A(G)x+\beta\sum_{uv\in E(G)}(x_u-x_v)^2,
+                 \label{eq:ray}\\
+ (w+\beta(n-d(v)))x_v
+   &=\eta\sum_{u\in N_G(v)}x_u. \label{eq:eig}
+\end{align}
+If $s=\sum_v x_v$, the sum of squared differences over all unordered
+pairs is $n\|x\|_2^2-s^2$. In particular,
+\begin{equation}\label{eq:upper}
+                    w\|x\|_2^2\le x\tr A(G)x-\beta s^2 .
+\end{equation}
+
+We first locate a set $R$ of $k$ vertices of degree $n-o(n)$ and
+show that every remaining vertex has degree $\alpha n+o(n)$. The
+two cases $\beta_*<\alpha$ and $\beta_*=\alpha$ require different
+normalizations. We then finish both cases by the same graph comparison.
+
+\subsection{Parameters bounded away from the critical point}
+
+Assume $\beta_*<\alpha$ and put
+\[
+ \gamma=\alpha-\beta,\qquad \omega=\frac{\eta}{\gamma}
+                         =1+\frac1{p\gamma}.
+\]
+Thus $\gamma$ is bounded below by a positive constant. In this
+subsection normalize the eigenvector $y$ by $\|y\|_2^2=n$.
+
+\begin{lemma}\label{lem:below}
+We have $w\to\infty$. There is a set $R$ of size $k$ such that,
+uniformly in $v$,
+\[
+ \begin{array}{lll}
+ v\in R:     &d(v)=n-o(n),       & y_v=\omega+o(1),\\
+ v\notin R:  &d(v)=\alpha n+o(n),& y_v=1+o(1).
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+On the admissible graph $E_k\vee T_p(N)$ take the value $\omega$ on
+the core and $b_*=\sqrt{(n-k\omega^2)/N}$ elsewhere. The trial quotient is
+\[
+ \frac{2e(T_p(N))b_*^2+kN\bigl(2\omega b_*+\beta(\omega-b_*)^2\bigr)}{n}.
+\]
+Using $2e(T_p(N))=\alpha N^2+O(1)$ and
+$b_*=1-k(\omega^2-1)/(2n)+O(n^{-2})$ gives
+\begin{equation}\label{eq:trial}
+ \lambda\ge\alpha n+\frac{2k}{p}+\frac{k}{p^2\gamma}-O(n^{-1}),
+\end{equation}
+since $2(\omega-1)/p-\gamma(\omega-1)^2=1/(p^2\gamma)$.
+
+Write $s=\sum_v y_v\le n$. Then $w\ge\gamma n-O(1)$, so
+\eqref{eq:eig} gives $\max_v y_v\le\eta s/w=O(1)$. Equations
+\eqref{eq:upper} and \eqref{eq:weighted} yield
+\[
+            \lambda\le\alpha n-\gamma(n-s^2/n)+O(1).
+\]
+Thus $\lambda=\alpha n+O(1)$, $n-s=O(1)$ and
+$\|y-\one\|_2^2=2(n-s)=O(1)$. The sum of the neighbor coordinates at
+any vertex is $d(v)+O(\sqrt n)$ by Cauchy--Schwarz. Consequently
+\begin{equation}\label{eq:coord}
+ \frac{d(v)}n=\frac{\alpha y_v}{\eta+\beta y_v}+O(n^{-1/2}).
+\end{equation}
+All but $o(n)$ vertices have $y_v=1+o(1)$ and degree $\alpha n+o(n)$.
+Fix a maximum $p$-cut as in Lemma~\ref{lem:stability}.
+
+\stephead{Truncating the largest coordinates.}
+For fixed $\epsilon>0$ put
+\[
+ b_v=\min\{y_v,1+\epsilon\},\quad z=y-b,\quad
+ S=\{v:z_v>0\},\quad t_v=d(v)/n-\alpha .
+\]
+The set $S$ has size $O_\epsilon(1)$ by the norm bound. On $S$,
+$t_v>0$ for large $n$ by \eqref{eq:coord}. In particular
+\begin{equation}\label{eq:budget}
+       \sum_{v\in S}t_v\le k/p+o_\epsilon(1),\qquad t_v\le1/p
+\end{equation}
+by \eqref{eq:mass}. Here $o_\epsilon(1)$ tends to zero with $n$ for
+each fixed $\epsilon$. Let $Z=\sum_v z_v=O_\epsilon(1)$.
+Applying \eqref{eq:weighted} to $b$ and restoring the removed weights
+gives
+\begin{align*}
+ y\tr A(G)y
+ &\le \alpha(s-Z)^2+\frac{2k}{p}(1+\epsilon)(s-Z)
+        +2\sum_{v\in S}z_v d(v)+O_\epsilon(\sqrt n)\\
+ &=\alpha s^2+\frac{2k}{p}(1+\epsilon)n
+        +2n\sum_{v\in S}t_vz_v+O_\epsilon(\sqrt n).
+\end{align*}
+Indeed, $\|b-\one\|_2\le\|y-\one\|_2$, so $(A(G)b)_v=d(v)+O(\sqrt n)$,
+and $z\tr A(G)z=O_\epsilon(1)$.
+
+Since $n-s^2/n=\|y-\one\|_2^2+O(n^{-1})$, \eqref{eq:upper} now yields
+\begin{align*}
+ \lambda&\le\alpha n+\frac{2k}{p}(1+\epsilon)
+       +2\sum_{v\in S}t_vz_v-\gamma\|y-\one\|_2^2+o_\epsilon(1)\\
+ &\le\alpha n+\frac{2k}{p}(1+\epsilon)
+       +\frac1\gamma\sum_{v\in S}t_v^2
+       -\gamma\sum_{v\notin S}(y_v-1)^2+o_\epsilon(1).
+\end{align*}
+For the second inequality use $0<z_v\le y_v-1$ on $S$ and complete
+the square. Comparing with \eqref{eq:trial} gives
+\begin{equation}\label{eq:sharp}
+ \frac{k}{p^2}-\sum_{v\in S}t_v^2+
+       \gamma^2\sum_{v\notin S}(y_v-1)^2
+       \le\frac{2k\gamma}{p}\epsilon+o_\epsilon(1).
+\end{equation}
+
+\stephead{Equality in the degree bound.}
+By \eqref{eq:budget} the square sum is at most $k/p^2+o_\epsilon(1)$.
+It follows from \eqref{eq:sharp}, first letting $n$ grow and then
+$\epsilon$ decrease to zero, that $\min_v y_v\ge1-o(1)$.
+Thus the minimum degree is at least $\alpha n-o(n)$ by \eqref{eq:coord}.
+
+Let $R$ consist of the $k$ vertices of largest degree. If the $k$th
+largest $t_v$ were at most $1/p-c$ along a subsequence for some
+$0<c<1/p$, then
+\[
+ \sum_{v\in S}t_v^2
+ \le (1/p-c)\sum_{v\in S}t_v+\frac{c(k-1)}p
+ \le \frac{k}{p^2}-\frac cp+o_\epsilon(1).
+\]
+For small fixed $\epsilon$ this contradicts \eqref{eq:sharp}.
+Hence every vertex of $R$ has degree $n-o(n)$.
+
+If a vertex outside $R$ had linearly many neighbors in its own part,
+it would have at least as many in every part by maximality of the cut.
+Intersecting these sets with the neighborhoods of $R$ removes only
+$o(n)$ vertices, contrary to \eqref{eq:common}. Thus all remaining
+vertices have degree $\alpha n+o(n)$. Solving \eqref{eq:coord} for
+$y_v$ gives the asserted coordinates.
+\end{proof}
+
+\subsection{Approaching the critical point from either side}
+
+Assume now that $\beta_*=\alpha$. The previous bound for the largest
+coordinate depends on the gap $\alpha-\beta$. We instead use a unit
+eigenvector $x$ and compare $w$ with the positive solution $w_0$ of
+\begin{equation}\label{eq:w0}
+          w_0(w_0+\delta N)=k\eta^2 N,\qquad \delta=\beta-\alpha .
+\end{equation}
+Explicitly,
+\[
+ w_0=\frac{\sqrt{\delta^2N^2+4k\eta^2N}-\delta N}{2}.
+\]
+Since $\delta\to0$, we have $w_0=o(n)$ and $w_0\to\infty$.
+For the latter assertion, a bounded subsequence would contradict
+\eqref{eq:w0} after division by $N$.
+
+\begin{lemma}\label{lem:near}
+We have $w=w_0+O(1)$. There is a set $R$ of $k$ vertices adjacent to
+all vertices outside $R$ such that $e(G[R])=h$. Every $v\notin R$
+has degree $\alpha n+o(n)$ uniformly.
+\end{lemma}
+\begin{proof}
+For a graph $B$ on $k$ vertices define the symmetric matrix
+\[
+ D_B=\begin{pmatrix}
+       A_\beta(B)-\beta k I_k & \eta\sqrt N\,\one\\
+       \eta\sqrt N\,\one\tr &-\delta N
+      \end{pmatrix}.
+\]
+Compress $A_\beta(H\vee T_p(N))-\beta n I$ to the $k$ individual core
+coordinates and the normalized constant vector on the other $N$
+vertices. The resulting matrix is $D_H$ with its last diagonal entry
+decreased by $\alpha N-2e(T_p(N))/N=O(1/N)$. Replacing the upper
+left block of $D_H$ by zero gives a matrix of largest eigenvalue
+$w_0$. Since the removed block has bounded norm, maximality gives
+\begin{equation}\label{eq:lower}
+                         w\ge w_0-O(1).
+\end{equation}
+
+\stephead{Bounding the ordinary weights.}
+Write $s=\sum_v x_v$. By \eqref{eq:upper}, \eqref{eq:weighted} and
+$\max_v x_v\le1$ we have
+\[
+           w\le x\tr A(G)x-\beta s^2\le-\delta s^2+O(s).
+\]
+Thus $s^2/w_0\to\infty$. Indeed, if $s^2=O(w_0)$ on a subsequence,
+the last upper bound would be $o(w_0)$, contrary to \eqref{eq:lower}.
+In particular $s\to\infty$, and the two bounds on the adjacency form
+give
+\begin{equation}\label{eq:density}
+                  x\tr A(G)x=(\alpha+o(1))s^2 .
+\end{equation}
+
+Fix a sufficiently small $c>0$. At most $k$ vertices satisfy
+$n-d(v)\le c s^2$. Otherwise the common neighborhood $W$ of $k+1$
+such vertices omits total weight at most $\sqrt{(k+1)c}\,s$ by
+Cauchy--Schwarz. It contains no $T_p(p\ell)$, by the choice of $\ell$.
+Applying \eqref{eq:stone} on $W$ and bounding the terms with an
+endpoint outside $W$ yields
+\[
+         x\tr A(G)x\le(\theta+2\sqrt{(k+1)c})s^2+O(1),
+\]
+contradicting \eqref{eq:density} when $\theta+2\sqrt{(k+1)c}<\alpha$.
+For every vertex with $n-d(v)>c s^2$, equation~\eqref{eq:eig}
+gives $x_v\le\eta/(\beta c s)$. Hence, taking $R$ to index the $k$
+largest coordinates and $U=V(G)\setminus R$, we obtain
+\begin{equation}\label{eq:small}
+           m=\max_{v\in U}x_v=O(1/s),\qquad
+           u=\sum_{v\in U}x_v=s-O(1).
+\end{equation}
+
+\stephead{The cost of missing edges.}
+Set $B=G[R]$, $a=x|_R$, $Y=x|_U$, $z=u/\sqrt N$ and
+$\xi=\eta u/w_0$. Put
+\[
+ V=\sum_{v\in U}(x_v-u/N)^2=1-\|a\|_2^2-z^2,\qquad
+ \Delta=Y\tr A(G[U])Y-\alpha u^2 .
+\]
+Let $M$ be the number of missing pairs between $R$ and $U$.
+The contribution from the core diagonal entries alone upon adding
+these pairs is
+\[
+             P=\beta\sum_{\substack{r\in R,\,v\in U\\rv\notin E(G)}}x_r^2 .
+\]
+Writing $b_0=(a\tr,z)\tr$, we have
+\begin{equation}\label{eq:compression}
+ w\le b_0\tr D_B b_0+\Delta-P .
+\end{equation}
+Indeed, first complete all pairs between the two sets. The shifted
+ordinary block is $A_\beta(G[U])-\beta NI$, whose form at $Y$ is at
+most $Y\tr A(G[U])Y-\beta u^2=\Delta-\delta N z^2$, by the same
+all-pairs inequality as in \eqref{eq:upper}. Restoring the missing
+pairs to their original status costs at least $P$.
+
+By \eqref{eq:weighted} and \eqref{eq:small}, $\Delta\le O(mu+m^2)=O(1)$.
+Equation~\eqref{eq:w0} gives the identity
+\[
+   2\eta u\one\tr a-\delta N z^2
+   =w_0(\|a\|_2^2+z^2)-w_0\|a-\xi\one\|_2^2 .
+\]
+Substitute this into \eqref{eq:compression} and use the bounded norm
+of the core block. Comparing with \eqref{eq:lower} proves
+\begin{equation}\label{eq:square}
+ w=w_0+O(1),\qquad
+ w_0 V+w_0\|a-\xi\one\|_2^2+P=O(1).
+\end{equation}
+Since $w_0\xi^2=\eta^2u^2/w_0\to\infty$, all entries of $a$ equal
+$(1+o(1))\xi$. Thus $P\ge c_1 M\xi^2$ for a fixed $c_1>0$, and
+\begin{equation}\label{eq:relative}
+       M=O(\xi^{-2}),\qquad
+       \frac m\xi=O(w_0/s^2)=o(1),\qquad
+       \frac{Mm}{u}=O(w_0^2/s^4)=o(1).
+\end{equation}
+
+Let $U'$ consist of vertices in $U$ adjacent to all of $R$.
+The total weight outside $U'$ is at most $k+Mm=o(s)$, so the
+adjacency form restricted to $U'$ is still $(\alpha+o(1))s^2$ by
+\eqref{eq:density}. By \eqref{eq:stone} it contains $T_p(pf)$.
+This proves that $B$ is admissible, and in particular $e(B)\le h$.
+
+\stephead{A sharper bound by truncation.}
+In the weighted adjacency inequality \eqref{eq:weighted}, use the
+vector equal to $m$ at each core vertex and unchanged on $U$.
+The missing pairs remove at most $2Mm^2$ from the contribution
+between the two sets. Dropping all edges inside $R$ gives
+\[
+ Y\tr A(G[U])Y+2kmu-2Mm^2
+ \le \alpha(u+km)^2+\frac{2k}{p}m(u+km)+C_0m^2 .
+\]
+The coefficient of $mu$ on the right is $2\alpha k+2k/p=2k$.
+Consequently, for a constant $C_1$ independent of $M$,
+\begin{equation}\label{eq:cap}
+                        \Delta\le (2M+C_1)m^2 .
+\end{equation}
+
+Now test the vector with core entries $a$ and constant ordinary
+entry $u/N$ on $H\vee T_p(N)$. Its squared norm is $1-V$.
+The compression at the start of the proof yields
+\[
+        w(1-V)\ge b_0\tr D_H b_0-O(u^2/N^2).
+\]
+Subtracting from \eqref{eq:compression} gives
+\begin{equation}\label{eq:compare}
+ wV+P+a\tr\bigl(A_\beta(H)-A_\beta(B)\bigr)a
+                  \le\Delta+O(u^2/N^2).
+\end{equation}
+The core term is $2\xi^2(h-e(B))+o(\xi^2)$ because
+$\one\tr A_\beta(B)\one=2e(B)$. Since $u/N\le m=o(\xi)$, division
+by $\xi^2$ and \eqref{eq:cap} give
+\[
+               c_1 M+2(h-e(B))\le o(1)(M+1).
+\]
+Both quantities on the left are nonnegative, and $M$ and $h-e(B)$
+are integers. Hence $M=0$ and $e(B)=h$.
+
+\stephead{Uniformity on the ordinary vertices.}
+Repeat \eqref{eq:compare} with the admissible core $B$ itself as
+competitor. This removes the core term exactly. By \eqref{eq:cap},
+\[
+       wV\le C_1m^2+O(u^2/N^2)\le C_2(V+u^2/N^2),
+\]
+since $m\le u/N+\sqrt V$. As $w\to\infty$, this gives
+$V=o(u^2/N^2)$, so $x_v=(1+o(1))u/N$ uniformly on $U$.
+The core has total weight $O(1)=o(u)$ and $w=o(n)$. Dividing
+\eqref{eq:eig} by $u$ at an ordinary vertex now gives
+\[
+       \beta(1-d(v)/n)=\eta d(v)/n+o(1).
+\]
+It follows that $d(v)/n=\beta+o(1)=\alpha+o(1)$ uniformly on $U$.
+\end{proof}
+
+\subsection{From the degree estimates to the exact join}
+
+We now return to the counterexample sequence at the beginning of
+Section~\ref{sec:proof}. In both cases take the set $R$ found above
+and a maximum $p$-cut $V_1,\ldots,V_p$ of $G$. By
+Lemma~\ref{lem:stability}, $|V_i|=n/p+o(n)$ and the number of missing
+crossing pairs is $o(n^2)$. Put $B=G[R]$, $U_i=V_i\setminus R$
+and $m_i=|U_i|$.
+
+Each $v\in U_i$ has $o(n)$ neighbors in $V_i$. Otherwise, by
+maximality of the cut, it has linearly many neighbors in every part.
+Since each vertex in $R$ misses $o(n)$ vertices, this contradicts
+\eqref{eq:common} for $R\cup\{v\}$. As $d(v)=\alpha n+o(n)$,
+$v$ also misses $o(n)$ crossing neighbors. The hypotheses of
+Lemma~\ref{lem:padding} hold. Use its notation $I,M,C$ and
+$r=h-e(B)$.
+
+\stephead{Edges incident to the core.}
+If $\beta_*=\alpha$, Lemma~\ref{lem:near} gives $r=M=0$.
+For $\beta_*<\alpha$ test the vector $y$ of Lemma~\ref{lem:below}
+on the admissible graph $H\vee K_{m_1,\ldots,m_p}$, placing $H$ on
+$R$. In half the quadratic form the weight of a pair $uv$ is
+\[
+             y_uy_v+\frac{\beta}{2}(y_u-y_v)^2 .
+\]
+Thus the weights of ordinary pairs, pairs joining $R$ to its
+complement, and pairs in $R$ differ respectively from
+$1$, $\sigma=\omega+\beta(\omega-1)^2/2$ and $\omega^2$ by at most
+$\epsilon_n=o(1)$. The number of core pairs is bounded.
+By maximality, half the change in the quadratic form is nonpositive.
+Using \eqref{eq:pad} we obtain
+\begin{align*}
+ 0&\ge\omega^2r+(\sigma-\epsilon_n)M
+           +(1-\epsilon_n)(C-I)-2\epsilon_n I-O(\epsilon_n)\\
+  &\ge(\omega^2-1)r+(\sigma-1)M-O(\epsilon_n)(1+r+M).
+\end{align*}
+Both $\omega^2-1$ and $\sigma-1$ are bounded away from zero.
+Integrality gives $r=M=0$ here as well.
+
+Now \eqref{eq:pad} gives $I=0$. The graph $G$ is a spanning subgraph
+of $B\vee K_{m_1,\ldots,m_p}$, which is $\F$-free by admissibility of
+$B$. This join is connected, so any proper spanning subgraph has
+strictly smaller $\rho_\beta$ by Perron--Frobenius, since $\eta>0$.
+Consequently $C=0$ and
+\[
+                G=B\vee K_{m_1,\ldots,m_p},\qquad e(B)=h .
+\]
+
+\stephead{Exact balance.}
+For a fixed $B$ define
+\[
+   h_B(z)=\one\tr(zI_k-A_\beta(B))^{-1}\one,
+                 \qquad z>\rho_\beta(B).
+\]
+The strict principal-submatrix inequality gives
+$w+\beta k>\rho_\beta(B)$ for this join. If $x$ is its positive
+top eigenvector with sum $s$, write $a=x|_R$. The core equations give
+\[
+       a=\eta(s-\one\tr a)
+          \big((w+\beta k)I_k-A_\beta(B)\big)^{-1}\one .
+\]
+Every coordinate on part $i$ is $\eta s/(w+m_i)$, by summing the
+neighbor weights outside that part in \eqref{eq:eig}. Summing all
+coordinates and dividing by $s$ yields
+\begin{equation}\label{eq:root}
+  \frac{\eta h_B(w+\beta k)}{1+\eta h_B(w+\beta k)}
+           +\eta\sum_{i=1}^p\frac{m_i}{w+m_i}=1 .
+\end{equation}
+The left side decreases strictly for
+$w>\max\{0,\rho_\beta(B)-\beta k\}$. Indeed,
+$h_B'(z)=-\|(zI_k-A_\beta(B))^{-1}\one\|_2^2<0$.
+Conversely a root there gives a positive eigenvector by the displayed
+coordinate formulas, so it determines the spectral radius.
+
+In both cases $w\to\infty$. At this root the function
+$m\mapsto m/(w+m)$ is strictly concave, with second derivative
+$-2w/(w+m)^3$. If two parts differ by at least two, transferring
+one vertex from the larger to the smaller strictly increases the
+left side at the old root. It tends to zero as the argument tends
+to infinity, so the new join has a strictly larger root.
+Admissibility excludes this improvement. Thus the sizes are balanced,
+contradicting our choice of $G$. This completes the proof of
+Theorem~\ref{thm:pure}. \hfill$\square$
+
+% ------------------------------------------------------------------------
+\section{Applications}\label{sec:apps}
+
+\subsection{The spectral value at the boundary}
+
+In both applications the core is complete. We record the value of the
+largest eigenvalue at the critical parameter for this case.
+
+\begin{proposition}\label{prop:boundary}
+Suppose \eqref{eq:hyp} holds with $H=K_k$ for some $k\ge1$. Then
+\begin{equation}\label{eq:boundary}
+ \max_{\substack{|V(G)|=n\\G\ \F\text{-free}}}\rho_\alpha(G)
+       =\alpha n+\frac{\sqrt{kn}}{p}
+                +\frac{k-p}{2p}+O(n^{-1/2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:pure} identifies the extremizer as $K_k\vee T_p(N)$.
+It is a complete multipartite graph with $k$ singleton parts and
+$p$ other parts of sizes $m_i=N/p+O(1)$. Put $w=\rho_\alpha-\alpha n$
+for this graph. Summing the part coordinates as in \eqref{eq:root}
+and using $\eta=1/p$ gives
+\[
+          \frac{k}{w+1}+\sum_i\frac{m_i}{w+m_i}=p,
+ \qquad   \frac{k}{w+1}=\sum_i\frac{w}{w+m_i}.
+\]
+The first equation has a positive root since its left side at zero
+is $k+p$. Bounding the denominators in the second by their two
+extreme values gives
+\[
+           p w(w+1)=k(w+N/p)+O(1).
+\]
+Solving for the positive root and using $N=n-k$ proves
+\eqref{eq:boundary}.
+\end{proof}
+
+\subsection{The conjecture of Chen, Jin and Zhang}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cjz}]
+By the definition of color-$j$-criticality, deleting any $j-1$
+vertices of $F$ leaves a three-chromatic graph, while deleting
+the $j$ edges in the specified part makes $F$ bipartite.
+Simonovits's theorem~\cite[Theorem~2.2]{Simonovits} therefore gives
+\[
+        \EX(n,\{F\})=\{K_{j-1}\vee T_2(n-j+1)\}
+\]
+for all sufficiently large $n$. Apply Theorem~\ref{thm:pure} with
+$p=2$ and $k=j-1\ge1$. The same graph uniquely maximizes $\rho_\beta$
+throughout $0\le\beta\le1/2+\varepsilon$ for some $\varepsilon>0$.
+Taking $\beta=1/2$ and using $Q=2A_{1/2}$ proves the inequality and
+its equality condition.
+\end{proof}
+
+In particular, Proposition~\ref{prop:boundary} gives
+\[
+   \max_{\substack{|V(G)|=n\\G\ F\text{-free}}}q(G)
+       = n+\sqrt{(j-1)n}+\frac{j-3}{2}+O(n^{-1/2}).
+\]
+Taking $F=jK_3$ recovers the large-order characterization in
+\cite[Theorem~1.5]{CJZ}. The restriction $j\ge2$ is essential for
+uniqueness. For $F=K_3$, every complete bipartite graph with two
+nonempty parts attains the maximum $q(G)=n$.
+
+\subsection{The icosahedron}
+
+Let $I_{12}$ denote the icosahedron graph. It has chromatic number
+four. Simonovits~\cite[Theorem~1]{Ico} determined its eventual edge
+extremizer, and Nokhodkar~\cite[Corollary~2]{Nok} proved the adjacency
+spectral counterpart.
+
+\begin{corollary}\label{cor:ico}
+There exist $\varepsilon>0$ and $n_0$ such that, for $n\ge n_0$ and
+$0\le\beta\le2/3+\varepsilon$, every $n$-vertex $I_{12}$-free graph $G$
+satisfies
+\[
+ \rho_\beta(G)\le\rho_\beta\bigl(K_2\vee T_3(n-2)\bigr),
+\]
+with equality if and only if $G\cong K_2\vee T_3(n-2)$. At $\beta=2/3$
+the maximum is $2n/3+\sqrt{2n}/3-1/6+O(n^{-1/2})$.
+\end{corollary}
+\begin{proof}
+Simonovits's edge theorem gives \eqref{eq:hyp} with $p=3$ and $H=K_2$.
+The assertions follow from Theorem~\ref{thm:pure} and
+Proposition~\ref{prop:boundary}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\phantomsection
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{CJZ} M.-Z. Chen, Y.-L. Jin and P.-L. Zhang, The signless Laplacian spectral Tur\'an problems for disjoint triangles, \arxiv{2610.30859}.
+\bibitem{CJJ} M.-Z. Chen, Y.-L. Jin, P.-L. Zhang and J. Zheng, A solution to a conjecture on the signless Laplacian spectral radius for $t$-color-critical graphs, \arxiv{2609.21367}.
+\bibitem{CJZZ} M.-Z. Chen, Y.-L. Jin, P.-L. Zhang and X.-D. Zhang, Tur\'an extremal graphs vs.\ signless Laplacian spectral Tur\'an extremal graphs, \arxiv{2602.11502}.
+\bibitem{ES} P. Erd\H{o}s and A. H. Stone,
+\href{https://doi.org/10.1090/S0002-9904-1946-08715-7}{On the structure of linear graphs},
+\emph{Bull. Amer. Math. Soc.} \textbf{52} (1946), 1087--1091.
+\bibitem{Fang} L. Fang, S. Goryainov, D. Krotov, H. Lin and M. Zhai, The spectral Tur\'an problem: Characterizing spectral-consistent graphs, \arxiv{2508.12070}.
+\bibitem{Nik} V. Nikiforov, Merging the $A$- and $Q$-spectral theories, \emph{Appl. Anal. Discrete Math.} \textbf{11} (2017), 81--107. \arxiv{1607.03015}.
+\bibitem{Nok} A.-H. Nokhodkar, Clique--Tur\'an joins: Spectral extremality and the icosahedron problem, \arxiv{2612.27529v1}.
+\bibitem{Ico} M. Simonovits, \href{https://www.renyi.hu/~miki/IcosahedSim.pdf}{The extremal graph problem of the icosahedron}, \emph{J. Combin. Theory Ser. B} \textbf{17} (1974), 69--79.
+\bibitem{Simonovits} M. Simonovits, \href{https://www.renyi.hu/~miki/SimSymmDM.pdf}{Extremal graph problems with symmetrical extremal graphs. Additional chromatic conditions}, \emph{Discrete Math.} \textbf{7} (1974), 349--376.
+\bibitem{WKX} J. Wang, L. Kang and Y. Xue, On a conjecture of spectral extremal problems, \emph{J. Combin. Theory Ser. B} \textbf{159} (2023), 20--41. \arxiv{2203.10831}.
+\bibitem{Wu} J. Wu, Y. Lu and L. Kang, The $\alpha$-spectral Tur\'an type problems for graphs, \emph{Electron. J. Combin.} \textbf{33} (2026), P2.48. \arxiv{2512.01673}.
+\bibitem{Zeng} J. Zeng, The signless Laplacian spectral radius of $tK_3$-free graphs, \arxiv{2606.28121}.
+\end{thebibliography}
+
+\end{document}
